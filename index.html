@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<title>Eden Rider · Eden Orchard, Faisalabad</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <button class="brand" onclick="go('plan')" aria-label="Eden Rider home"><img src="logo.svg" alt="">Eden<span>Rider</span></button>
+ <nav id="nav"></nav>
+ <div class="place"><i data-i="MapPin"></i>Eden Orchard, Faisalabad</div>
+ <button class="square help" aria-label="How to use Eden Rider" onclick="help()"><i data-i="CircleHelp"></i></button>
+</header>
+<main>
+ <section id="map" aria-label="Interactive street map of Eden Orchard">
+  <div id="surface" draggable="false">
+   <canvas id="canvas" aria-hidden="true" draggable="false"></canvas>
+   <div id="markers"></div>
+  </div>
+  <div class="maptools">
+   <button class="float" title="Change map layers" onclick="layers()"><i data-i="Layers"></i><span id="layerLabel">Map layers</span><i data-i="ChevronDown"></i></button>
+  </div>
+  <div class="tools">
+   <button class="float north" title="Toggle north up" onclick="north()"><span>N</span><svg width="20" height="23" viewBox="0 0 20 28"><path fill="#f45157" d="M10 0L3 14L17 14Z"/><path fill="#94a1b4" d="M10 28L3 14L17 14Z"/></svg></button>
+   <button class="float" title="Fit route" onclick="fit()"><i data-i="Maximize2"></i></button>
+   <div class="float zoom"><button title="Zoom in" onclick="zoom(1.36)"><i data-i="Plus"></i></button><button title="Zoom out" onclick="zoom(1/1.36)"><i data-i="Minus"></i></button></div>
+   <button class="float locate" title="Start from my GPS location" onclick="locate()"><i data-i="LocateFixed"></i></button>
+  </div>
+  <span id="scale"></span>
+  <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+  <div id="pickbox"></div>
+ </section>
+ <aside id="panel"></aside>
+</main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="geo.js"></script>
+<script src="cartography.js"></script>
+<script src="app.js"></script>
+</body></html>
